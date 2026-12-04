@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Santhosh and Kirananjali//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wedding-celebrations-20261212@santhosh-kirananjali
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:Wedding Celebrations - Santhosh and Kirananjali
+DESCRIPTION:Reception Dec 12 at 6:00 PM onwards\nWedding Dec 13 at
+ 4:00-4:13 AM\nVenue: HNR Residency\, Nellor
+LOCATION:HNR Residency\, Nellor
+END:VEVENT
+END:VCALENDAR
