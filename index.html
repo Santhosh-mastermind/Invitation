@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#700a10">
+  <meta name="description" content="With love and joy, Santhosh and Kirananjali invite you to celebrate their wedding on December 12 and 13, 2026.">
+  <title>Santhosh &amp; Kirananjali | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #fbf6ed;
+      --paper: #fffaf2;
+      --maroon: #6d2939;
+      --deep: #40212b;
+      --gold: #b8935d;
+      --gold-light: #dfc79e;
+      --rose: #bd796f;
+      --sage: #788273;
+      --ink: #4b3835;
+      --muted: #84736b;
+      --line: #e8d9c5;
+      --serif: "Marcellus", Georgia, serif;
+      --sans: "Lora", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #efe7db;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    .page {
+      width: min(100%, 920px);
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--ivory);
+      box-shadow: 0 15px 70px #46242b1c;
+    }
+    .cover {
+      min-height: 100svh;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 26px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 0% 0%, #ead3bd 0, transparent 33%),
+        radial-gradient(ellipse at 100% 100%, #e8d1c5 0, transparent 34%),
+        var(--ivory);
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    .cover.closing { opacity: 0; transform: scale(.99) translateY(-10px); pointer-events: none; }
+    .cover[hidden] { display: none; }
+    .invitation-details { opacity: 0; transition: opacity .5s ease; }
+    .invitation-details.is-visible { opacity: 1; }
+    .invitation-details[hidden] { display: none; }
+    body:not(.invitation-open) .music-toggle { display: none; }
+    .cover-inner {
+      width: min(100%, 780px);
+      min-height: min(790px, calc(100svh - 52px));
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 28px;
+      border: 1px solid var(--gold);
+      outline: 1px solid #b8935d70;
+      outline-offset: -10px;
+      background: #fffaf2d9;
+      text-align: center;
+    }
+    .cover-inner::before, .cover-inner::after {
+      position: absolute;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .cover-inner::before { content: "❧"; top: 19px; left: 22px; transform: rotate(-35deg); }
+    .cover-inner::after { content: "❧"; right: 22px; bottom: 19px; transform: rotate(145deg); }
+    .cover-top {
+      position: absolute;
+      top: 28px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .62rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .seal {
+      display: grid;
+      width: 68px;
+      height: 68px;
+      place-items: center;
+      margin: 0 0 17px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--maroon);
+      background: #f7ecdb;
+      font-family: var(--serif);
+      font-size: 2rem;
+      box-shadow: 0 0 0 5px #f7ecdb, 0 0 0 6px #d5bd98;
+    }
+    .kicker {
+      margin: 12px 0;
+      color: var(--gold);
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, .serif { font-family: var(--serif); font-weight: 500; }
+    .cover h1 {
+      margin: 12px 0 18px;
+      color: var(--maroon);
+      font-size: clamp(3.2rem, 10vw, 6.6rem);
+      letter-spacing: -.035em;
+      line-height: .8;
+    }
+    .cover h1 span {
+      display: block;
+      margin: 10px 0 8px;
+      color: var(--gold);
+      font-size: .57em;
+      font-style: italic;
+      line-height: 1;
+    }
+    .cover-date {
+      margin: 8px 0 0;
+      color: var(--ink);
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .cover-caption {
+      max-width: 380px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+    .open-button {
+      margin-top: 27px;
+      padding: 13px 25px;
+      border: 1px solid var(--maroon);
+      color: var(--paper);
+      background: var(--maroon);
+      font-size: .65rem;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .open-button:hover { background: var(--deep); transform: translateY(-2px); }
+    .cover-note { position: absolute; right: 17px; bottom: 18px; color: var(--muted); font-size: .58rem; letter-spacing: .14em; writing-mode: vertical-rl; }
+    .section { position: relative; padding: clamp(72px, 11vw, 112px) clamp(22px, 7vw, 68px); text-align: center; }
+    .section-heading {
+      margin: 0;
+      color: var(--maroon);
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 7vw, 4.7rem);
+      font-weight: 500;
+      line-height: .95;
+    }
+    .section-label {
+      margin: 0 0 18px;
+      color: var(--gold);
+      font-size: .63rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .heart-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px auto;
+      color: var(--rose);
+      font-size: 1.1rem;
+    }
+    .heart-rule::before, .heart-rule::after { content: ""; width: 55px; height: 1px; background: var(--gold-light); }
+    .welcome { background: var(--paper); }
+    .welcome-copy {
+      max-width: 570px;
+      margin: 0 auto;
+      color: #715e56;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      line-height: 1.65;
+    }
+    .welcome .heart-rule { margin-top: 30px; }
+    .couple { background: #f4eadc; }
+    .couple-intro { max-width: 450px; margin: 16px auto 34px; color: var(--muted); line-height: 1.7; }
+    .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(15px, 4vw, 34px); max-width: 700px; margin: 0 auto; }
+    .photo-card { padding: clamp(10px, 2vw, 17px); border: 1px solid var(--gold-light); background: var(--paper); box-shadow: 0 6px 22px #603c3010; }
+    .portrait-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(150deg, #f1dfd2, #f8efdf); }
+    .portrait-frame::after { position: absolute; inset: 9px; content: ""; border: 1px solid #fff9; pointer-events: none; }
+    .portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .portrait-frame img[hidden] { display: none; }
+    .photo-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 11px; color: var(--maroon); font-size: .61rem; letter-spacing: .14em; }
+    .photo-placeholder[hidden] { display: none; }
+    .placeholder-heart { color: var(--rose); font-family: var(--serif); font-size: 3.2rem; line-height: 1; }
+    .photo-caption { padding: 16px 3px 9px; }
+    .person-role { margin: 0 0 4px; color: var(--gold); font-size: .58rem; letter-spacing: .2em; }
+    .photo-caption h3 { margin: 0; color: var(--maroon); font-size: 1.8rem; }
+    .photo-upload {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 13px;
+      border: 1px solid #c5a77d;
+      color: var(--maroon);
+      font-size: .63rem;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .photo-upload:hover { background: #f6ecdd; }
+    .photo-upload:focus-within { outline: 2px solid var(--maroon); outline-offset: 3px; }
+    .photo-upload input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .photo-note { margin: 20px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.6; }
+    .events { background: #fffaf2; }
+    .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 760px; margin: 36px auto 0; }
+    .event-card {
+      padding: 28px 20px;
+      border: 1px solid var(--gold-light);
+      background: #fbf4e8;
+      box-shadow: inset 0 0 0 5px #fbf4e8, inset 0 0 0 6px #ead9c2;
+    }
+    .event-heart { color: var(--rose); font-family: var(--serif); font-size: 1.5rem; }
+    .event-card h3 { margin: 9px 0 7px; color: var(--maroon); font-size: 2rem; }
+    .event-date { margin: 0; color: var(--gold); font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; }
+    .event-time { margin: 13px 0 0; color: var(--ink); font-family: var(--serif); font-size: 1.3rem; }
+    .event-detail { margin: 8px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+    .venue { background: #f0dfd4; }
+    .venue-name { margin: 20px 0 4px; color: var(--maroon); font-family: var(--serif); font-size: 1.8rem; }
+    .venue-city { margin: 0 0 22px; color: var(--muted); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; }
+    .map-link {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      gap: 9px;
+      padding: 0 20px;
+      border: 1px solid var(--maroon);
+      color: white;
+      background: var(--maroon);
+      font-size: .64rem;
+      letter-spacing: .14em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s;
+    }
+    .map-link:hover { background: var(--deep); }
+    .countdown { background: var(--paper); }
+    .countdown-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(16px, 5vw, 42px); margin-top: 28px; }
+    .countdown-item { min-width: 62px; color: var(--muted); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; }
+    .countdown-value { display: block; color: var(--maroon); font-family: var(--serif); font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; }
+    .reception-info {
+      overflow: hidden;
+      color: #f0d7a4;
+      background:
+        radial-gradient(ellipse at 50% 30%, #811016 0, transparent 70%),
+        #650a10;
+    }
+    .reception-info::before, .reception-info::after {
+      position: absolute;
+      top: 25%;
+      color: #e6bb65;
+      content: "✿\A❧\A✿";
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.2;
+      opacity: .3;
+      pointer-events: none;
+      white-space: pre;
+    }
+    .reception-info::before { left: 10px; }
+    .reception-info::after { right: 10px; transform: scaleX(-1); }
+    .reception-info .section-heading { color: #efc76f; }
+    .reception-info .section-label { color: #e7c36e; }
+    .reception-info .section-heading {
+      margin-bottom: 25px;
+      font-size: clamp(2rem, 6vw, 3rem);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      max-width: 460px;
+      margin: 0 auto 30px;
+      color: #e4b85c;
+      font-family: var(--serif);
+      font-size: 1.4rem;
+    }
+    .gold-divider::before, .gold-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #d6aa52); }
+    .gold-divider::after { transform: scaleX(-1); }
+    .reception-date-card {
+      max-width: 530px;
+      margin: 28px auto 0;
+      padding: 22px 18px;
+      border: 1px solid #d5a35b80;
+      background: #52080d55;
+    }
+    .date-intro { margin: 0; color: #f2d89e; font-size: .67rem; letter-spacing: .14em; text-transform: uppercase; }
+    .date-layout { display: flex; align-items: center; justify-content: center; gap: clamp(22px, 7vw, 70px); margin-top: 15px; }
+    .reception-time { color: #f2d89e; font-family: var(--serif); font-size: 1.35rem; }
+    .reception-time span { display: block; margin-top: 3px; font-family: var(--sans); font-size: .62rem; letter-spacing: .08em; }
+    .date-number { padding-left: clamp(20px, 6vw, 52px); border-left: 1px solid #d5a35b80; text-align: left; }
+    .date-number span { display: block; color: #efd39a; font-size: .67rem; letter-spacing: .12em; text-transform: uppercase; }
+    .date-number strong { display: inline-block; margin-right: 9px; color: #efc76f; font-family: var(--serif); font-size: 3.6rem; font-weight: 500; line-height: .9; vertical-align: middle; }
+    .event-times { display: flex; justify-content: center; gap: clamp(18px, 6vw, 55px); margin: 23px auto 0; }
+    .event-time-item { display: grid; gap: 5px; color: #f1d9a8; font-size: .64rem; }
+    .event-time-item span { color: #d3b77f; font-size: .57rem; letter-spacing: .13em; text-transform: uppercase; }
+    .reception-info .countdown-grid { margin: 18px auto 30px; }
+    .countdown-label { margin-top: 26px; }
+    .reception-info .countdown-item { color: #dfc588; }
+    .reception-info .countdown-value { color: #efc76f; }
+    .calendar-panel {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 410px);
+      margin: 0 auto;
+      padding: 25px 24px 22px;
+      border: 1px solid #d5a35b;
+      background: #58090e;
+      box-shadow: inset 0 0 0 4px #58090e, inset 0 0 0 5px #b48634, 0 12px 30px #2b020544;
+    }
+    .calendar-panel::before, .calendar-panel::after {
+      position: absolute;
+      left: 50%;
+      padding: 0 8px;
+      color: #efc76f;
+      background: #58090e;
+      content: "❦";
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      line-height: 1;
+      transform: translateX(-50%);
+    }
+    .calendar-panel::before { top: -10px; }
+    .calendar-panel::after { bottom: -10px; transform: translateX(-50%) rotate(180deg); }
+    .calendar-corner {
+      position: absolute;
+      z-index: 1;
+      color: #efc76f;
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .calendar-corner.top-left { top: 5px; left: 7px; transform: rotate(-45deg); }
+    .calendar-corner.top-right { top: 5px; right: 7px; transform: scaleX(-1) rotate(-45deg); }
+    .calendar-corner.bottom-left { bottom: 5px; left: 7px; transform: rotate(135deg); }
+    .calendar-corner.bottom-right { right: 7px; bottom: 5px; transform: scaleX(-1) rotate(135deg); }
+    .calendar-month { margin: 0 0 14px; color: #efc76f; font-family: var(--serif); font-size: 1.25rem; letter-spacing: .04em; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+    .calendar-weekday, .calendar-cell { display: grid; aspect-ratio: 1; place-items: center; }
+    .calendar-weekday { border-bottom: 1px solid #d5a35b65; color: #d9b866; font-size: .56rem; }
+    .calendar-cell { position: relative; color: #f2dfbd; font-family: var(--serif); font-size: .78rem; }
+    .calendar-cell.is-reception { border: 1px solid #efc76f; border-radius: 50%; color: #f1d9a8; font-weight: 700; }
+    .calendar-cell.is-wedding { z-index: 0; isolation: isolate; color: #58090e; font-weight: 700; }
+    .calendar-cell.is-wedding::before {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      color: #efc76f;
+      content: "♥";
+      font-family: var(--sans);
+      font-size: 2.3em;
+      line-height: 1;
+      transform: translate(-50%, -52%);
+    }
+    .calendar-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 20px; margin: 15px 0 0; color: #e7d4b0; font-size: .61rem; }
+    .calendar-legend span { white-space: nowrap; }
+    .calendar-legend b { color: #efc76f; }
+    .venue-divider { margin-top: 38px; }
+    .reception-venue-title { margin: 0; color: #efc76f; font-family: var(--serif); font-size: clamp(1.7rem, 5vw, 2.4rem); font-weight: 600; }
+    .reception-venue-address { margin: 8px 0 19px; color: #f1d9a8; font-family: var(--serif); font-size: 1.05rem; }
+    .map-frame { width: min(100%, 560px); aspect-ratio: 4 / 3; margin: 0 auto 16px; overflow: hidden; border: 1px solid #d5a35b; border-radius: 7px; background: #eadfcf; }
+    .map-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .map-note { margin: 0 auto 18px; color: #e7d4b0; font-size: .7rem; }
+    .reception-info .map-link { border-color: #efc76f; color: #5d0a10; background: #efc76f; }
+    .reception-info .map-link:hover { background: #f8d78e; }
+    .family { padding: 64px 22px 72px; background: #f4eadc; text-align: center; }
+    .family-copy { max-width: 460px; margin: 17px auto 0; color: #715e56; font-family: var(--serif); font-size: 1.2rem; line-height: 1.65; }
+    .family-heart { margin-top: 24px; color: var(--rose); font-size: 1.4rem; }
+    footer { padding: 18px; color: #f9f0e2; background: var(--maroon); text-align: center; font-size: .59rem; letter-spacing: .14em; }
+    .music-toggle {
+      position: fixed;
+      z-index: 4;
+      right: max(16px, calc((100vw - 920px) / 2 + 20px));
+      bottom: 16px;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--gold-light);
+      border-radius: 50%;
+      color: var(--maroon);
+      background: var(--paper);
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px #48222b30;
+    }
+    .music-toggle[aria-pressed="true"] { color: white; background: var(--maroon); }
+    .music-status {
+      position: fixed;
+      z-index: 3;
+      right: max(70px, calc((100vw - 920px) / 2 + 76px));
+      bottom: 29px;
+      max-width: calc(100vw - 110px);
+      color: var(--deep);
+      font-size: .66rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+    }
+    .music-status.visible { opacity: 1; }
+    @media (max-width: 620px) {
+      .cover { padding: 15px; }
+      .cover-inner { min-height: calc(100svh - 30px); padding: 65px 18px; }
+      .cover-top { top: 21px; left: 17px; right: 17px; font-size: .52rem; letter-spacing: .12em; }
+      .cover-note { right: 11px; }
+      .photo-grid, .event-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .photo-card { padding: 11px; }
+      .portrait-frame { aspect-ratio: 4 / 4.5; }
+      .photo-upload { width: 100%; }
+      .reception-date-card { padding: 18px 12px; }
+      .countdown-label { margin-top: 24px; }
+      .date-layout { gap: 20px; }
+      .date-number { padding-left: 20px; }
+      .event-times { gap: 18px; }
+      .calendar-panel { padding-right: 12px; padding-left: 12px; }
+      .reception-info::before, .reception-info::after { display: none; }
+      .map-frame { aspect-ratio: 1 / 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .cover.closing { transform: none; }
+    }
+  </style>
+  <style id="mandap-opening">
+    body {
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse at 50% 30%, #9a2933 0%, #720f19 45%, transparent 80%),
+        linear-gradient(180deg, #68101a 0%, #8b1924 52%, #520910 100%);
+    }
+    .page { position: relative; z-index: 1; background: transparent; }
+    .cover {
+      min-height: 100svh;
+      padding: 18px;
+      background: radial-gradient(ellipse at 50% 50%, #96232d 0%, #6f101a 70%, #500810 100%);
+    }
+    .cover-inner {
+      width: min(700px, 100%);
+      height: min(500px, calc(100svh - 36px));
+      min-height: min(420px, calc(100svh - 36px));
+      padding: 35px 36px;
+      overflow: hidden;
+      border: 1px solid #c69a62;
+      border-radius: 12px;
+      outline: none;
+      background:
+        radial-gradient(ellipse at 4% 5%, #fffdf6 0%, transparent 36%),
+        radial-gradient(ellipse at 96% 95%, #f4e3d3 0%, transparent 36%),
+        #fffaf2;
+      box-shadow: 0 24px 70px #26060b77, inset 0 0 0 5px #fff8e9;
+      transition: opacity .5s ease, transform .55s ease;
+    }
+    .cover-inner::before {
+      z-index: 2;
+      inset: 9px;
+      content: "";
+      border: 1px solid #bc986658;
+      border-radius: 8px;
+      transform: none;
+      pointer-events: none;
+    }
+    .cover-inner::after { content: none; }
+    .cover.closing .cover-inner { opacity: 0; transform: scale(.88) translateY(-12px); }
+    .mandap-art, .mandap-decoration { display: none; }
+    .cover-floral {
+      position: absolute;
+      z-index: 0;
+      width: min(34%, 230px);
+      height: auto;
+      color: #9c2a32;
+      opacity: .9;
+      pointer-events: none;
+    }
+    .cover-floral.top-left { top: 0; left: 0; }
+    .cover-floral.bottom-right { right: 0; bottom: 0; transform: rotate(180deg); }
+    .mandap-art {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .86;
+      pointer-events: none;
+    }
+    .mandap-decoration { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+    .mandap-pillar {
+      position: absolute;
+      top: 24%;
+      bottom: 5%;
+      width: clamp(32px, 8.5%, 53px);
+      border: 1px solid #e7b655;
+      background:
+        repeating-linear-gradient(180deg, #f3d28a2b 0 2px, transparent 2px 25px),
+        linear-gradient(90deg, #9d2922cc, #d0803dcc 50%, #8e211acc);
+      box-shadow: inset 0 0 0 4px #681017, inset 0 0 0 5px #d5a35b99, 0 0 16px #2c050855;
+    }
+    .mandap-pillar::before, .mandap-pillar::after {
+      position: absolute;
+      left: -7px;
+      width: calc(100% + 14px);
+      height: 13px;
+      border: 1px solid #efc76f;
+      background: linear-gradient(90deg, #80201a, #e0a344, #80201a);
+      content: "";
+    }
+    .mandap-pillar::before { top: -9px; }
+    .mandap-pillar::after { bottom: -9px; }
+    .mandap-pillar.left { left: 4%; }
+    .mandap-pillar.right { right: 4%; }
+    .mandap-bell {
+      position: absolute;
+      top: 3%;
+      width: 23px;
+      height: 68px;
+      color: #f0c16b;
+    }
+    .mandap-bell.left { left: 12%; }
+    .mandap-bell.right { right: 12%; }
+    .mandap-bell::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      height: 37px;
+      border-left: 1px solid #f0c16b;
+      content: "";
+    }
+    .mandap-bell::after {
+      position: absolute;
+      top: 35px;
+      left: 1px;
+      width: 19px;
+      height: 23px;
+      border: 1px solid #f5d17e;
+      border-radius: 2px 2px 10px 10px;
+      background: linear-gradient(90deg, #a56a24, #ffdb79, #a56a24);
+      box-shadow: 0 0 9px #f4c76799;
+      content: "";
+    }
+    .mandap-bell i {
+      position: absolute;
+      z-index: 1;
+      top: 57px;
+      left: 10px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ffe5a0;
+    }
+    .mandap-garland {
+      position: absolute;
+      top: 34%;
+      color: #ffe7b0;
+      font-size: clamp(.85rem, 2vw, 1.2rem);
+      line-height: 2.2;
+      text-shadow: 0 0 6px #fff0c966;
+    }
+    .mandap-garland.left { left: 9%; }
+    .mandap-garland.right { right: 9%; }
+    .cover-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .seal {
+      width: 56px;
+      height: 56px;
+      margin: 0 0 9px;
+      border-color: #fff7eb;
+      color: #fffaf2;
+      background: #79212b;
+      font-size: 1.65rem;
+      box-shadow: 0 7px 18px #68101b38;
+    }
+    .kicker {
+      margin: 5px 0 8px;
+      color: #e8c678;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: none;
+    }
+    .cover h1 {
+      margin: 6px 0 13px;
+      color: #70202a;
+      font-size: clamp(2.15rem, 5.2vw, 3.2rem);
+      letter-spacing: .01em;
+      line-height: .94;
+    }
+    .cover h1 span {
+      margin: 4px 0;
+      color: #ae814b;
+      font-size: .55em;
+    }
+    .cover-date {
+      margin: 5px 0 0;
+      color: #98764e;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      letter-spacing: .02em;
+      text-transform: none;
+    }
+    .cover-caption {
+      max-width: 380px;
+      margin: 13px 0 0;
+      color: #765d4f;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: normal;
+    }
+    .cover .seal { border-radius: 50%; }
+    .open-button {
+      min-width: 108px;
+      min-height: 43px;
+      margin-top: 18px;
+      padding: 9px 23px;
+      border: 1px solid #8e202b;
+      border-radius: 999px;
+      color: #fffaf2;
+      background: #8e202b;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      letter-spacing: 0;
+      text-transform: none;
+      box-shadow: 0 8px 18px #68101b38;
+    }
+    .open-button:hover { background: #701721; box-shadow: 0 10px 24px #68101b55; }
+    .welcome {
+      min-height: min(100svh, 900px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      color: #f4dfb7;
+      background: radial-gradient(ellipse at 50% 35%, #861319 0%, #6b0910 72%, #57080e 100%);
+    }
+    .welcome::before {
+      position: absolute;
+      inset: 27px;
+      content: "";
+      border: 1px solid #d5a35b75;
+      border-radius: 48% 48% 3px 3px / 18% 18% 3px 3px;
+      box-shadow: inset 0 0 0 7px #700a1044;
+      pointer-events: none;
+    }
+    .welcome::after {
+      position: absolute;
+      top: 26%;
+      left: 18px;
+      color: #e6bb65;
+      content: "✿\A❧\A✿";
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.25;
+      opacity: .42;
+      pointer-events: none;
+      white-space: pre;
+    }
+    .welcome .section-label { color: #edc76e; }
+    .welcome .section-heading {
+      z-index: 1;
+      color: #f0c76e;
+      font-size: clamp(2.65rem, 8vw, 4.7rem);
+      line-height: 1.02;
+    }
+    .welcome-amp { display: block; margin: .1em 0; font-size: .55em; font-style: italic; }
+    .welcome .heart-rule { z-index: 1; color: #f0c76e; }
+    .welcome-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      color: #f4dfb7;
+      font-size: clamp(1.05rem, 3vw, 1.4rem);
+    }
+    .welcome-date {
+      position: relative;
+      z-index: 1;
+      margin: 22px 0 0;
+      color: #edc76e;
+      font-size: .8rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .couple { background: linear-gradient(180deg, #68090f, #780d13); }
+    .couple .section-label, .events .section-label { color: #edc76e; }
+    .couple .section-heading, .events .section-heading { color: #f0c76e; }
+    .couple-intro, .photo-note { color: #f2dfbd; }
+    .photo-card { border-color: #e5bf74; background: #fff8eb; }
+    .photo-card .photo-caption h3 { color: #700a10; }
+    .photo-upload { border-color: #b8935d; color: #700a10; }
+    .events { background: #59080e; }
+    .event-card {
+      border-color: #e0b45d;
+      color: #f2dfbd;
+      background: #700a10;
+      box-shadow: inset 0 0 0 5px #700a10, inset 0 0 0 6px #b48634;
+    }
+    .event-heart, .event-card h3 { color: #f0c76e; }
+    .event-date { color: #e6c77e; }
+    .event-time { color: #fff0cf; }
+    .event-detail { color: #e8d2a9; }
+    .family {
+      color: #f2dfbd;
+      background: linear-gradient(180deg, #700a10, #4d070d);
+    }
+    .family .section-label, .family .family-heart { color: #edc76e; }
+    .family .section-heading { color: #f0c76e; }
+    .family-copy { color: #f2dfbd; }
+    .floating-petals {
+      position: fixed;
+      z-index: 3;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .floating-petals span {
+      position: absolute;
+      top: -48px;
+      left: var(--left);
+      color: var(--particle-color, #e1b45f);
+      font-size: var(--particle-size, 16px);
+      opacity: 0;
+      text-shadow: 0 0 12px #f6d99a44;
+      animation: fall-petal var(--particle-duration, 18s) linear var(--particle-delay, 0s) infinite;
+    }
+    .floating-petals span:nth-child(1) { --left: 8%; --particle-size: 15px; --particle-duration: 17s; --particle-delay: -12s; }
+    .floating-petals span:nth-child(2) { --left: 19%; --particle-color: #e8c99a; --particle-size: 12px; --particle-duration: 20s; --particle-delay: -4s; }
+    .floating-petals span:nth-child(3) { --left: 29%; --particle-size: 19px; --particle-duration: 22s; --particle-delay: -17s; }
+    .floating-petals span:nth-child(4) { --left: 41%; --particle-color: #edc58b; --particle-size: 13px; --particle-duration: 19s; --particle-delay: -7s; }
+    .floating-petals span:nth-child(5) { --left: 53%; --particle-size: 17px; --particle-duration: 23s; --particle-delay: -2s; }
+    .floating-petals span:nth-child(6) { --left: 64%; --particle-color: #e8c99a; --particle-size: 12px; --particle-duration: 18s; --particle-delay: -14s; }
+    .floating-petals span:nth-child(7) { --left: 73%; --particle-size: 20px; --particle-duration: 21s; --particle-delay: -9s; }
+    .floating-petals span:nth-child(8) { --left: 83%; --particle-color: #edc58b; --particle-size: 14px; --particle-duration: 19s; --particle-delay: -16s; }
+    .floating-petals span:nth-child(9) { --left: 94%; --particle-size: 17px; --particle-duration: 24s; --particle-delay: -5s; }
+    @keyframes fall-petal {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
+      12% { opacity: .55; }
+      82% { opacity: .42; }
+      100% { opacity: 0; transform: translate3d(45px, 115vh, 0) rotate(300deg); }
+    }
+    body:not(.invitation-open) .music-toggle { display: none; }
+    @media (max-width: 620px) {
+      .cover-inner {
+        width: min(100%, 430px);
+        height: min(500px, calc(100svh - 32px));
+        min-height: min(420px, calc(100svh - 32px));
+        padding: 30px 25px;
+      }
+      .cover-floral { width: min(42%, 150px); }
+      .cover h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+      .welcome { min-height: 100svh; }
+      .welcome::before { inset: 14px; }
+      .welcome::after { left: 8px; font-size: 2.2rem; }
+      .mandap-bell.left { left: 15%; }
+      .mandap-bell.right { right: 15%; }
+      .mandap-garland.left { left: 10%; }
+      .mandap-garland.right { right: 10%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .floating-petals { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-petals" aria-hidden="true">
+    <span>✿</span><span>✦</span><span>♡</span><span>✧</span><span>❀</span>
+    <span>✦</span><span>♡</span><span>✿</span><span>✧</span>
+  </div>
+  <button class="music-toggle" type="button" aria-label="Toggle background music" aria-pressed="false" title="Toggle background music">♫</button>
+  <span class="music-status" aria-live="polite">Music is off</span>
+
+  <div class="page">
+    <header class="cover" id="home">
+      <div class="cover-inner">
+        <svg class="mandap-art" viewBox="0 0 590 440" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#d47445" stroke-width="2">
+            <path d="M10 438V105Q10 30 88 20M580 438V105Q580 30 502 20"/>
+            <path d="M23 438V110Q23 50 89 40M567 438V110Q567 50 501 40"/>
+            <path d="M5 95h78M507 95h78M8 106h72M510 106h72M4 373h82M504 373h82M2 389h86M502 389h86"/>
+            <path d="M19 116h47v19H19zm0 28h47v10H19zm0 21h47v10H19zm0 21h47v10H19zm0 21h47v10H19zm0 21h47v10H19zm0 21h47v10H19zm0 21h47v10H19zm0 21h47v10H19zm0 21h47v10H19z"/>
+            <path d="M524 116h47v19h-47zm0 28h47v10h-47zm0 21h47v10h-47zm0 21h47v10h-47zm0 21h47v10h-47zm0 21h47v10h-47zm0 21h47v10h-47zm0 21h47v10h-47zm0 21h47v10h-47zm0 21h47v10h-47z"/>
+            <path d="M30 79q29-32 58 0M502 79q29-32 58 0M28 405h30m-36 13h42m468-13h30m-36 13h42"/>
+            <path d="M75 310q30-30 50 2-29 12-50-2zm0 25q-28-28-47 4 28 10 47-4zm0 18q31-25 46 8-29 8-46-8zm440-43q-30-30-50 2 29 12 50-2zm0 25q28-28 47 4-28 10-47-4zm0 18q-31-25-46 8 29 8 46-8z"/>
+          </g>
+          <g fill="#e1a34e" opacity=".8">
+            <circle cx="74" cy="74" r="3"/><circle cx="88" cy="60" r="2"/><circle cx="501" cy="60" r="2"/><circle cx="516" cy="74" r="3"/>
+            <path d="M95 372h22l-3 6H98zm9-15h4l4 15h-12zM473 372h22l-3 6h-16zm9-15h4l4 15h-12z"/>
+          </g>
+          <g fill="none" stroke="#e1a34e" stroke-width="2">
+            <path d="M98 357q8-10 16 0M476 357q8-10 16 0M106 354v-10m378 10v-10"/>
+            <path d="M93 379h26m-26 5h26m352-5h26m-26 5h26"/>
+          </g>
+        </svg>
+        <div class="mandap-decoration" aria-hidden="true">
+          <span class="mandap-pillar left"></span><span class="mandap-pillar right"></span>
+          <span class="mandap-bell left"><i></i></span><span class="mandap-bell right"><i></i></span>
+          <span class="mandap-garland left">✿<br>❀<br>✿<br>❀</span>
+          <span class="mandap-garland right">✿<br>❀<br>✿<br>❀</span>
+        </div>
+        <svg class="cover-floral top-left" viewBox="0 0 200 160" aria-hidden="true">
+          <g fill="none" stroke="#8f2731" stroke-width="2">
+            <path d="M0 5C42 17 58 48 88 71s50 50 91 78"/>
+            <path d="M27 21Q37 1 59 12 49 33 27 21zm20 29Q54 28 76 37 66 59 47 50zm27 25Q92 54 111 67 95 86 74 75zm27 25Q120 83 141 98 124 117 101 100zm28 23q18-20 38-5-16 20-38 5z" fill="#828365" stroke="#77805a"/>
+            <path d="M45 15q8 20 25 28M65 47q10 18 27 22m-1 6q14 15 31 18m-1 7q14 15 30 18"/>
+          </g>
+          <g fill="#a6373d" stroke="#d5aa72" stroke-width="1.2">
+            <ellipse cx="70" cy="39" rx="10" ry="18"/><ellipse cx="70" cy="39" rx="10" ry="18" transform="rotate(60 70 39)"/>
+            <ellipse cx="70" cy="39" rx="10" ry="18" transform="rotate(120 70 39)"/><circle cx="70" cy="39" r="6" fill="#e1bd79"/>
+            <ellipse cx="36" cy="91" rx="9" ry="15"/><ellipse cx="36" cy="91" rx="9" ry="15" transform="rotate(60 36 91)"/>
+            <ellipse cx="36" cy="91" rx="9" ry="15" transform="rotate(120 36 91)"/><circle cx="36" cy="91" r="5" fill="#e1bd79"/>
+            <circle cx="18" cy="63" r="3" fill="#d9b677"/><circle cx="97" cy="28" r="3" fill="#d9b677"/>
+          </g>
+        </svg>
+        <svg class="cover-floral bottom-right" viewBox="0 0 200 160" aria-hidden="true">
+          <g fill="none" stroke="#8f2731" stroke-width="2">
+            <path d="M0 5C42 17 58 48 88 71s50 50 91 78"/>
+            <path d="M27 21Q37 1 59 12 49 33 27 21zm20 29Q54 28 76 37 66 59 47 50zm27 25Q92 54 111 67 95 86 74 75zm27 25Q120 83 141 98 124 117 101 100zm28 23q18-20 38-5-16 20-38 5z" fill="#828365" stroke="#77805a"/>
+            <path d="M45 15q8 20 25 28M65 47q10 18 27 22m-1 6q14 15 31 18m-1 7q14 15 30 18"/>
+          </g>
+          <g fill="#a6373d" stroke="#d5aa72" stroke-width="1.2">
+            <ellipse cx="70" cy="39" rx="10" ry="18"/><ellipse cx="70" cy="39" rx="10" ry="18" transform="rotate(60 70 39)"/>
+            <ellipse cx="70" cy="39" rx="10" ry="18" transform="rotate(120 70 39)"/><circle cx="70" cy="39" r="6" fill="#e1bd79"/>
+            <ellipse cx="36" cy="91" rx="9" ry="15"/><ellipse cx="36" cy="91" rx="9" ry="15" transform="rotate(60 36 91)"/>
+            <ellipse cx="36" cy="91" rx="9" ry="15" transform="rotate(120 36 91)"/><circle cx="36" cy="91" r="5" fill="#e1bd79"/>
+            <circle cx="18" cy="63" r="3" fill="#d9b677"/><circle cx="97" cy="28" r="3" fill="#d9b677"/>
+          </g>
+        </svg>
+        <div class="cover-content">
+          <span class="seal" aria-hidden="true">♥</span>
+          <h1>Santhosh<span>&amp;</span>Kirananjali</h1>
+          <p class="cover-date">Dec 13, 2026</p>
+          <p class="cover-caption">Cordially invites</p>
+          <button class="open-button" type="button" aria-label="Open invitation and view wedding details" aria-controls="invitation-details" aria-expanded="false">Open</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="invitation-details" id="invitation-details" hidden>
+    <main>
+      <section class="section welcome" id="welcome">
+        <p class="section-label">Together with our families</p>
+        <h2 class="section-heading">Santhosh<span class="welcome-amp">&amp;</span>Kirananjali</h2>
+        <div class="heart-rule" aria-hidden="true">❦</div>
+        <p class="welcome-copy">Joyfully invite you to celebrate their wedding. Your presence and blessings will make these special days truly memorable.</p>
+        <p class="welcome-date">December 12 &amp; 13, 2026</p>
+        <div class="heart-rule" aria-hidden="true">❦</div>
+      </section>
+
+      <section class="section couple" id="couple">
+        <p class="section-label">The couple</p>
+        <h2 class="section-heading">Two hearts, one story</h2>
+        <p class="couple-intro">A place for our favourite portraits. Choose a photo for each frame to preview the invitation with us.</p>
+        <div class="photo-grid">
+          <article class="photo-card">
+            <div class="portrait-frame">
+              <img id="groom-photo" alt="Groom Santhosh" hidden>
+              <div class="photo-placeholder" id="groom-placeholder">
+                <span class="placeholder-heart" aria-hidden="true">♡</span>
+                <span>GROOM PORTRAIT</span>
+              </div>
+            </div>
+            <div class="photo-caption">
+              <p class="person-role">THE GROOM</p>
+              <h3>Santhosh</h3>
+            </div>
+            <label class="photo-upload" for="groom-upload"><input id="groom-upload" type="file" accept="image/*">♡ &nbsp; Add groom photo</label>
+          </article>
+          <article class="photo-card">
+            <div class="portrait-frame">
+              <img id="bride-photo" alt="Bride Kirananjali" hidden>
+              <div class="photo-placeholder" id="bride-placeholder">
+                <span class="placeholder-heart" aria-hidden="true">♡</span>
+                <span>BRIDE PORTRAIT</span>
+              </div>
+            </div>
+            <div class="photo-caption">
+              <p class="person-role">THE BRIDE</p>
+              <h3>Kirananjali</h3>
+            </div>
+            <label class="photo-upload" for="bride-upload"><input id="bride-upload" type="file" accept="image/*">♡ &nbsp; Add bride photo</label>
+          </article>
+        </div>
+        <p class="photo-note" aria-live="polite">Photo previews stay in this browser and are not uploaded.</p>
+      </section>
+
+      <section class="section events" id="events">
+        <p class="section-label">Please join us</p>
+        <h2 class="section-heading">Wedding celebrations</h2>
+        <div class="heart-rule" aria-hidden="true">♡</div>
+        <div class="event-grid">
+          <article class="event-card">
+            <span class="event-heart" aria-hidden="true">♡</span>
+            <p class="event-date">Saturday · December 12, 2026</p>
+            <h3>The Reception</h3>
+            <p class="event-time">6:00 PM onwards</p>
+            <p class="event-detail">An evening of warm welcomes and celebration.</p>
+          </article>
+          <article class="event-card">
+            <span class="event-heart" aria-hidden="true">♡</span>
+            <p class="event-date">Sunday · December 13, 2026</p>
+            <h3>The Wedding</h3>
+            <p class="event-time">4:00 – 4:13 AM</p>
+            <p class="event-detail">Muhurtham</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reception-info" id="reception-info" aria-label="Reception and venue information">
+        <div class="gold-divider" aria-hidden="true">❦</div>
+        <p class="section-label">Reception information</p>
+        <h2 class="section-heading">Reception Info</h2>
+        <div class="reception-date-card">
+          <p class="date-intro">The reception will take place at</p>
+          <div class="date-layout">
+            <div class="reception-time">6:00 PM<span>ONWARDS</span></div>
+            <div class="date-number">
+              <span>Saturday</span>
+              <strong>12</strong>
+              <span>December 2026</span>
+            </div>
+          </div>
+          <div class="event-times">
+            <div class="event-time-item"><span>Reception</span><strong>6:00 PM onwards</strong></div>
+            <div class="event-time-item"><span>Wedding Muhurtham</span><strong>4:00–4:13 AM</strong></div>
+          </div>
+        </div>
+        <p class="section-label countdown-label">Countdown to the reception</p>
+        <div class="countdown-grid">
+          <div class="countdown-item"><span class="countdown-value" id="days">--</span>Days</div>
+          <div class="countdown-item"><span class="countdown-value" id="hours">--</span>Hours</div>
+          <div class="countdown-item"><span class="countdown-value" id="minutes">--</span>Minutes</div>
+          <div class="countdown-item"><span class="countdown-value" id="seconds">--</span>Seconds</div>
+        </div>
+        <div class="calendar-panel">
+          <span class="calendar-corner top-left" aria-hidden="true">❧</span>
+          <span class="calendar-corner top-right" aria-hidden="true">❧</span>
+          <span class="calendar-corner bottom-left" aria-hidden="true">❧</span>
+          <span class="calendar-corner bottom-right" aria-hidden="true">❧</span>
+          <p class="calendar-month">December 2026</p>
+          <div class="calendar-grid" aria-hidden="true">
+            <span class="calendar-weekday">Mo</span><span class="calendar-weekday">Tu</span><span class="calendar-weekday">We</span><span class="calendar-weekday">Th</span><span class="calendar-weekday">Fr</span><span class="calendar-weekday">Sa</span><span class="calendar-weekday">Su</span>
+          </div>
+          <div class="calendar-grid" id="calendar-days" role="group" aria-label="December 2026 calendar"></div>
+          <div class="calendar-legend">
+            <span><b>♡</b> Reception · 12</span>
+            <span><b>♥</b> Wedding · 13</span>
+          </div>
+        </div>
+        <div class="gold-divider venue-divider" aria-hidden="true">❦</div>
+        <h3 class="reception-venue-title">Wedding Reception Venue</h3>
+        <p class="reception-venue-address">HNR Residency · Nellor</p>
+        <div class="map-frame">
+          <iframe
+            src="https://maps.google.com/maps?q=HNR%20Residency%2C%20Nellor&output=embed"
+            title="Map preview of HNR Residency, Nellor"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <p class="map-note">For the exact saved location, open directions in Google Maps.</p>
+        <a class="map-link" href="https://maps.app.goo.gl/NVqWNR94NDwVqKjB8" target="_blank" rel="noopener noreferrer">Get directions &nbsp; ↗</a>
+        <div class="gold-divider venue-divider" aria-hidden="true">❦</div>
+      </section>
+
+      <section class="family">
+        <p class="section-label">With love from both families</p>
+        <h2 class="section-heading">Your presence is our joy</h2>
+        <p class="family-copy">We look forward to sharing these precious moments with you.</p>
+        <div class="family-heart" aria-hidden="true">♡ &nbsp; ❦ &nbsp; ♡</div>
+      </section>
+    </main>
+    <footer>SANTHOSH &amp; KIRANANJALI &nbsp; ♡ &nbsp; DECEMBER 12 &amp; 13, 2026</footer>
+    </div>
+  </div>
+
+  <script>
+    const receptionDate = new Date("2026-12-12T18:00:00+05:30").getTime();
+    const countdownParts = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
+
+    function updateCountdown() {
+      const remaining = Math.max(0, receptionDate - Date.now());
+      countdownParts.days.textContent = String(Math.floor(remaining / 86400000)).padStart(2, "0");
+      countdownParts.hours.textContent = String(Math.floor((remaining / 3600000) % 24)).padStart(2, "0");
+      countdownParts.minutes.textContent = String(Math.floor((remaining / 60000) % 60)).padStart(2, "0");
+      countdownParts.seconds.textContent = String(Math.floor((remaining / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    const calendarDays = document.getElementById("calendar-days");
+    const firstWeekdayOffset = (new Date(2026, 11, 1).getDay() + 6) % 7;
+    const daysInDecember = new Date(2026, 12, 0).getDate();
+    for (let blank = 0; blank < firstWeekdayOffset; blank += 1) {
+      const emptyCell = document.createElement("span");
+      emptyCell.className = "calendar-cell";
+      emptyCell.setAttribute("aria-hidden", "true");
+      calendarDays.appendChild(emptyCell);
+    }
+    for (let day = 1; day <= daysInDecember; day += 1) {
+      const dayCell = document.createElement("span");
+      dayCell.className = "calendar-cell";
+      dayCell.setAttribute("role", "gridcell");
+      dayCell.textContent = String(day);
+      if (day === 12) {
+        dayCell.classList.add("is-reception");
+        dayCell.setAttribute("aria-label", "Saturday, December 12, reception");
+      } else if (day === 13) {
+        dayCell.classList.add("is-wedding");
+        dayCell.setAttribute("aria-label", "Sunday, December 13, wedding");
+      } else {
+        dayCell.setAttribute("aria-label", "December " + day + ", 2026");
+      }
+      calendarDays.appendChild(dayCell);
+    }
+
+    document.querySelector(".open-button").addEventListener("click", (event) => {
+      const cover = document.querySelector(".cover");
+      const details = document.getElementById("invitation-details");
+      const button = event.currentTarget;
+      if (!details.hidden) return;
+
+      button.disabled = true;
+      button.setAttribute("aria-expanded", "true");
+      button.textContent = "Opening your invitation…";
+      document.body.classList.add("invitation-open");
+      details.hidden = false;
+      window.requestAnimationFrame(() => {
+        details.classList.add("is-visible");
+        cover.classList.add("closing");
+      });
+      startMusic();
+
+      window.setTimeout(() => {
+        cover.hidden = true;
+        const welcomeSection = document.querySelector("#welcome");
+        const welcomeHeading = document.querySelector("#welcome .section-heading");
+        welcomeHeading.setAttribute("tabindex", "-1");
+        welcomeHeading.focus({ preventScroll: true });
+        welcomeSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 450);
+    });
+
+    const musicButton = document.querySelector(".music-toggle");
+    const musicStatus = document.querySelector(".music-status");
+    let audioContext;
+    let musicTimer;
+    let musicStep = 0;
+    let statusTimeout;
+    const melody = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
+
+    function showMusicStatus(message) {
+      musicStatus.textContent = message;
+      musicStatus.classList.add("visible");
+      window.clearTimeout(statusTimeout);
+      statusTimeout = window.setTimeout(() => musicStatus.classList.remove("visible"), 2600);
+    }
+
+    function playNote(frequency, startAt) {
+      const tone = audioContext.createOscillator();
+      const volume = audioContext.createGain();
+      tone.type = "sine";
+      tone.frequency.setValueAtTime(frequency, startAt);
+      volume.gain.setValueAtTime(0.0001, startAt);
+      volume.gain.exponentialRampToValueAtTime(0.025, startAt + 0.08);
+      volume.gain.exponentialRampToValueAtTime(0.0001, startAt + 1.25);
+      tone.connect(volume);
+      volume.connect(audioContext.destination);
+      tone.start(startAt);
+      tone.stop(startAt + 1.3);
+    }
+
+    async function startMusic() {
+      try {
+        audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+        await audioContext.resume();
+        if (musicTimer) return;
+        const playPhrase = () => {
+          const now = audioContext.currentTime;
+          playNote(melody[musicStep % melody.length], now);
+          playNote(melody[(musicStep + 2) % melody.length] / 2, now);
+          musicStep += 1;
+        };
+        playPhrase();
+        musicTimer = window.setInterval(playPhrase, 900);
+        musicButton.setAttribute("aria-pressed", "true");
+        showMusicStatus("Instrumental music is on");
+      } catch (error) {
+        musicButton.setAttribute("aria-pressed", "false");
+        showMusicStatus("Sound couldn’t start · tap to try again");
+        console.error("Could not start invitation music:", error);
+      }
+    }
+
+    function stopMusic() {
+      window.clearInterval(musicTimer);
+      musicTimer = undefined;
+      if (audioContext && audioContext.state !== "closed") audioContext.suspend();
+      musicButton.setAttribute("aria-pressed", "false");
+      showMusicStatus("Music is off");
+    }
+
+    musicButton.addEventListener("click", () => {
+      if (musicTimer) stopMusic();
+      else startMusic();
+    });
+
+    const photoNote = document.querySelector(".photo-note");
+    const previewUrls = new WeakMap();
+    [
+      { input: document.getElementById("groom-upload"), image: document.getElementById("groom-photo"), placeholder: document.getElementById("groom-placeholder") },
+      { input: document.getElementById("bride-upload"), image: document.getElementById("bride-photo"), placeholder: document.getElementById("bride-placeholder") }
+    ].forEach(({ input, image, placeholder }) => {
+      input.addEventListener("change", () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          photoNote.textContent = "Please choose an image file for the photo frame.";
+          input.value = "";
+          return;
+        }
+
+        const previousUrl = previewUrls.get(image);
+        if (previousUrl) URL.revokeObjectURL(previousUrl);
+        const imageUrl = URL.createObjectURL(file);
+        previewUrls.set(image, imageUrl);
+        image.onload = () => {
+          image.hidden = false;
+          placeholder.hidden = true;
+          photoNote.textContent = "Photo preview updated. It stays in this browser and is not uploaded.";
+        };
+        image.onerror = () => {
+          image.hidden = true;
+          placeholder.hidden = false;
+          URL.revokeObjectURL(imageUrl);
+          previewUrls.delete(image);
+          photoNote.textContent = "That image could not be opened. Please choose another photo.";
+        };
+        image.src = imageUrl;
+      });
+    });
+  </script>
+</body>
+</html>
