@@ -250,16 +250,9 @@
       transition: background .2s;
     }
     .map-link:hover { background: var(--deep); }
-    .countdown { background: var(--paper); }
-    .countdown-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(16px, 5vw, 42px); margin-top: 28px; }
-    .countdown-item { min-width: 62px; color: var(--muted); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; }
-    .countdown-value { display: block; color: var(--maroon); font-family: var(--serif); font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; }
     .reception-info {
       overflow: hidden;
       color: #f0d7a4;
-      background:
-        radial-gradient(ellipse at 50% 30%, #811016 0, transparent 70%),
-        #650a10;
     }
     .reception-info::before, .reception-info::after {
       position: absolute;
@@ -276,13 +269,6 @@
     .reception-info::before { left: 10px; }
     .reception-info::after { right: 10px; transform: scaleX(-1); }
     .reception-info .section-heading { color: #efc76f; }
-    .reception-info .section-label { color: #e7c36e; }
-    .reception-info .section-heading {
-      margin-bottom: 25px;
-      font-size: clamp(2rem, 6vw, 3rem);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
     .gold-divider {
       display: flex;
       align-items: center;
@@ -296,9 +282,6 @@
     }
     .gold-divider::before, .gold-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #d6aa52); }
     .gold-divider::after { transform: scaleX(-1); }
-    .reception-info .countdown-grid { margin: 18px auto 30px; }
-    .reception-info .countdown-item { color: #dfc588; }
-    .reception-info .countdown-value { color: #efc76f; }
     .calendar-panel {
       position: relative;
       isolation: isolate;
@@ -309,33 +292,6 @@
       background: #58090e;
       box-shadow: inset 0 0 0 4px #58090e, inset 0 0 0 5px #b48634, 0 12px 30px #2b020544;
     }
-    .calendar-panel::before, .calendar-panel::after {
-      position: absolute;
-      left: 50%;
-      padding: 0 8px;
-      color: #efc76f;
-      background: #58090e;
-      content: "❦";
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      line-height: 1;
-      transform: translateX(-50%);
-    }
-    .calendar-panel::before { top: -10px; }
-    .calendar-panel::after { bottom: -10px; transform: translateX(-50%) rotate(180deg); }
-    .calendar-corner {
-      position: absolute;
-      z-index: 1;
-      color: #efc76f;
-      font-family: var(--serif);
-      font-size: 1.65rem;
-      line-height: 1;
-      pointer-events: none;
-    }
-    .calendar-corner.top-left { top: 5px; left: 7px; transform: rotate(-45deg); }
-    .calendar-corner.top-right { top: 5px; right: 7px; transform: scaleX(-1) rotate(-45deg); }
-    .calendar-corner.bottom-left { bottom: 5px; left: 7px; transform: rotate(135deg); }
-    .calendar-corner.bottom-right { right: 7px; bottom: 5px; transform: scaleX(-1) rotate(135deg); }
     .calendar-month { margin: 0 0 14px; color: #efc76f; font-family: var(--sans); font-size: 1.25rem; font-weight: 600; letter-spacing: .04em; }
     .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
     .calendar-weekday, .calendar-cell { display: grid; aspect-ratio: 1; place-items: center; font-family: var(--sans); }
@@ -382,20 +338,24 @@
       cursor: pointer;
       box-shadow: 0 4px 14px #48222b30;
     }
-    .music-toggle[aria-pressed="true"] { color: white; background: var(--maroon); }
-    .music-status {
-      position: fixed;
-      z-index: 3;
-      right: max(70px, calc((100vw - 920px) / 2 + 76px));
-      bottom: 29px;
-      max-width: calc(100vw - 110px);
-      color: var(--deep);
-      font-size: .66rem;
+    .music-toggle::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 1;
+      width: 27px;
+      height: 3px;
+      border-radius: 999px;
+      background: currentColor;
+      box-shadow: 0 0 0 1px var(--paper), 0 1px 3px #48222b70;
+      content: "";
       opacity: 0;
       pointer-events: none;
+      transform: translate(-50%, -50%) rotate(-48deg);
       transition: opacity .2s;
     }
-    .music-status.visible { opacity: 1; }
+    .music-toggle[aria-pressed="false"]::after { opacity: 1; }
+    .music-toggle[aria-pressed="true"] { color: white; background: var(--maroon); }
     @media (max-width: 620px) {
       .cover { padding: 15px; }
       .cover-inner { min-height: calc(100svh - 30px); padding: 65px 18px; }
@@ -404,7 +364,6 @@
       .photo-grid { grid-template-columns: 1fr; max-width: 360px; }
       .photo-card { padding: 11px; }
 
-      .countdown-label { margin-top: 24px; }
       .calendar-panel { padding-right: 12px; padding-left: 12px; }
       .reception-info::before, .reception-info::after { display: none; }
       .map-frame { aspect-ratio: 1 / 1; }
@@ -768,36 +727,59 @@
     .event-schedule { position: relative; z-index: 1; display: grid; width: min(100%, 560px); gap: 18px; margin: 0 auto; }
     .schedule-card {
       position: relative;
+      isolation: isolate;
       overflow: hidden;
       padding: clamp(24px, 5vw, 34px) 20px;
-      border: 1px solid #c49a4b;
-      border-radius: 20px;
-      background: linear-gradient(145deg, #fff8eb, #f4e4cc);
-      box-shadow: 0 18px 44px #26040a55;
+      border: 1px solid #d4ad6e;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #79141e 0%, #650c15 58%, #560910 100%);
+      box-shadow:
+        inset 0 0 0 5px #81151f55,
+        inset 0 0 0 6px #d4ad6e70,
+        0 18px 44px #26040a55;
       text-align: center;
     }
     .schedule-card::before {
       position: absolute;
-      top: 0;
-      left: 25%;
-      right: 25%;
-      height: 3px;
-      border-radius: 0 0 3px 3px;
-      background: linear-gradient(90deg, transparent, #d5a35b, transparent);
+      inset: 10px;
+      border: 1px solid #c99e5e70;
+      border-radius: 14px;
       content: "";
+      pointer-events: none;
+    }
+    .schedule-card::after {
+      position: absolute;
+      right: 18px;
+      bottom: 1px;
+      z-index: -1;
+      color: #f0c76e;
+      content: "❦";
+      font-family: var(--serif);
+      font-size: 4rem;
+      opacity: .1;
+      pointer-events: none;
+      transform: rotate(-18deg);
     }
     .schedule-title {
       margin: 0;
-      color: #8e202b;
+      color: #f2d28f;
       font-family: var(--serif);
       font-size: clamp(1.45rem, 3.8vw, 1.8rem);
       font-weight: 500;
-      letter-spacing: .025em;
+      letter-spacing: .04em;
       text-transform: uppercase;
+    }
+    .schedule-title::before {
+      display: block;
+      margin-bottom: 8px;
+      color: #e4bd76;
+      content: "✧  ❦  ✧";
+      font-size: .8rem;
+      letter-spacing: .3em;
     }
     .schedule-date {
       margin: 10px 0 0;
-      color: #715e56;
+      color: #f0d7c0;
       font-family: var(--sans);
       font-size: .9rem;
       font-weight: 500;
@@ -809,12 +791,14 @@
       flex-direction: column;
       gap: 5px;
       margin: 20px auto 0;
-      padding: 12px 20px;
-      border-radius: 14px;
-      background: #f3e6d5;
+      padding: 13px 22px;
+      border: 1px solid #cda45e;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #4b0710, #680d17);
+      box-shadow: inset 0 0 0 3px #ffffff0a, 0 8px 20px #2c030a55;
     }
     .schedule-time-label {
-      color: #8e202b;
+      color: #f1d28c;
       font-family: var(--sans);
       font-size: .62rem;
       font-weight: 600;
@@ -823,9 +807,9 @@
     }
     .schedule-time {
       margin: 0;
-      color: #700a10;
+      color: #fff3df;
       font-family: var(--serif);
-      font-size: clamp(1.35rem, 4vw, 1.7rem);
+      font-size: clamp(1.3rem, 4vw, 1.65rem);
     }
     .reception-info {
       background: linear-gradient(145deg, #5c0a12 0%, #81151f 52%, #520810 100%);
@@ -838,38 +822,46 @@
       text-transform: none;
     }
     .reception-info > .gold-divider:first-child { margin-bottom: 20px; opacity: .75; }
-    .countdown-panel {
-      width: min(100%, 900px);
-      margin: 0 auto 32px;
-      padding: clamp(22px, 4vw, 36px);
-      border: 1px solid #d5a35b70;
-      border-radius: 22px;
-      background: linear-gradient(145deg, #79141e, #8b1d28);
-      box-shadow: 0 16px 36px #26040a44;
+    .countdown-kicker {
+      margin: 0 0 12px;
+      color: #e4b85c;
+      font-family: var(--sans);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
     }
     .reception-info .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      max-width: 500px;
-      gap: 12px;
-      margin: 18px auto 0;
+      width: min(100%, 540px);
+      gap: clamp(8px, 3vw, 22px);
+      margin: 24px auto 38px;
     }
     .reception-info .countdown-item {
       min-width: 0;
-      padding: 14px 8px;
-      border: 1px solid #d5a35b70;
-      border-radius: 15px;
-      color: #f1d9a8;
-      background: #650a10a8;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      color: #f4dfb8;
+      background: transparent;
       font-family: var(--sans);
-      font-size: .56rem;
-      box-shadow: 0 8px 20px #26040a30;
+      font-size: .6rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      box-shadow: none;
     }
     .reception-info .countdown-value {
-      color: #f0c76e;
+      display: block;
+      margin-bottom: 5px;
+      color: #f5d17c;
       font-family: var(--sans);
-      font-size: clamp(1.65rem, 4vw, 2.5rem);
-      font-weight: 600;
+      font-size: clamp(1.7rem, 5vw, 2.6rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: .96;
+      text-shadow: 0 4px 18px #f0c76e35;
     }
     .calendar-panel {
       padding: 28px 24px;
@@ -877,8 +869,6 @@
       background: linear-gradient(145deg, #680b13, #50070e);
       box-shadow: 0 18px 44px #26040a55;
     }
-    .calendar-panel::before, .calendar-panel::after { display: none; }
-    .calendar-corner { display: none; }
     .reception-info .map-link, .directions-section .map-link {
       border-radius: 999px;
       font-family: var(--sans);
@@ -1021,7 +1011,6 @@
       .schedule-card { padding: 24px 16px; border-radius: 18px; }
       .schedule-time-box { margin-top: 17px; }
       .reception-info .countdown-grid { gap: 7px; }
-      .reception-info .countdown-item { padding: 12px 4px; }
       .calendar-panel { padding: 25px 14px; }
       .map-location-name { font-size: clamp(1.35rem, 6vw, 1.8rem); }
       .edu-step { grid-template-columns: 42px 24px minmax(0, 1fr); column-gap: 9px; }
@@ -1038,8 +1027,8 @@
     <span>✦</span><span>♡</span><span>✿</span><span>✧</span>
   </div>
   <canvas class="celebration-canvas" aria-hidden="true"></canvas>
+  <audio id="background-music" loop preload="none" aria-hidden="true"></audio>
   <button class="music-toggle" type="button" aria-label="Toggle background music" aria-pressed="false" title="Toggle background music">♫</button>
-  <span class="music-status" aria-live="polite">Music is off</span>
 
   <div class="page">
     <header class="cover" id="home">
@@ -1161,20 +1150,15 @@
 
       <section class="section reception-info" id="reception-info" aria-label="Reception and venue information">
         <div class="gold-divider" aria-hidden="true">❦</div>
-        <div class="countdown-panel">
-          <h2 class="section-heading">Countdown to the reception</h2>
-          <div class="countdown-grid">
-            <div class="countdown-item"><span class="countdown-value" id="days">--</span>Days</div>
-            <div class="countdown-item"><span class="countdown-value" id="hours">--</span>Hours</div>
-            <div class="countdown-item"><span class="countdown-value" id="minutes">--</span>Minutes</div>
-            <div class="countdown-item"><span class="countdown-value" id="seconds">--</span>Seconds</div>
-          </div>
+        <p class="countdown-kicker">Counting the moments</p>
+        <h2 class="section-heading countdown-heading">Countdown to the reception</h2>
+        <div class="countdown-grid">
+          <div class="countdown-item"><span class="countdown-value" id="days">--</span>Days</div>
+          <div class="countdown-item"><span class="countdown-value" id="hours">--</span>Hours</div>
+          <div class="countdown-item"><span class="countdown-value" id="minutes">--</span>Minutes</div>
+          <div class="countdown-item"><span class="countdown-value" id="seconds">--</span>Seconds</div>
         </div>
         <div class="calendar-panel">
-          <span class="calendar-corner top-left" aria-hidden="true">❧</span>
-          <span class="calendar-corner top-right" aria-hidden="true">❧</span>
-          <span class="calendar-corner bottom-left" aria-hidden="true">❧</span>
-          <span class="calendar-corner bottom-right" aria-hidden="true">❧</span>
           <p class="calendar-month">December 2026</p>
           <div class="calendar-grid" aria-hidden="true">
             <span class="calendar-weekday">Mo</span><span class="calendar-weekday">Tu</span><span class="calendar-weekday">We</span><span class="calendar-weekday">Th</span><span class="calendar-weekday">Fr</span><span class="calendar-weekday">Sa</span><span class="calendar-weekday">Su</span>
@@ -1264,6 +1248,7 @@
     </div>
   </div>
 
+  <script src="assets/song-data.js"></script>
   <script>
     const receptionDate = new Date("2026-12-12T18:00:00+05:30").getTime();
     const countdownParts = {
@@ -1418,66 +1403,28 @@
     });
 
     const musicButton = document.querySelector(".music-toggle");
-    const musicStatus = document.querySelector(".music-status");
-    let audioContext;
-    let musicTimer;
-    let musicStep = 0;
-    let statusTimeout;
-    const melody = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
-
-    function showMusicStatus(message) {
-      musicStatus.textContent = message;
-      musicStatus.classList.add("visible");
-      window.clearTimeout(statusTimeout);
-      statusTimeout = window.setTimeout(() => musicStatus.classList.remove("visible"), 2600);
-    }
-
-    function playNote(frequency, startAt) {
-      const tone = audioContext.createOscillator();
-      const volume = audioContext.createGain();
-      tone.type = "sine";
-      tone.frequency.setValueAtTime(frequency, startAt);
-      volume.gain.setValueAtTime(0.0001, startAt);
-      volume.gain.exponentialRampToValueAtTime(0.025, startAt + 0.08);
-      volume.gain.exponentialRampToValueAtTime(0.0001, startAt + 1.25);
-      tone.connect(volume);
-      volume.connect(audioContext.destination);
-      tone.start(startAt);
-      tone.stop(startAt + 1.3);
+    const backgroundMusic = document.getElementById("background-music");
+    if (typeof window.weddingSongDataUrl === "string") {
+      backgroundMusic.src = window.weddingSongDataUrl;
     }
 
     async function startMusic() {
       try {
-        audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
-        await audioContext.resume();
-        if (musicTimer) return;
-        const playPhrase = () => {
-          const now = audioContext.currentTime;
-          playNote(melody[musicStep % melody.length], now);
-          playNote(melody[(musicStep + 2) % melody.length] / 2, now);
-          musicStep += 1;
-        };
-        playPhrase();
-        musicTimer = window.setInterval(playPhrase, 900);
+        await backgroundMusic.play();
         musicButton.setAttribute("aria-pressed", "true");
-        showMusicStatus("Instrumental music is on");
       } catch (error) {
         musicButton.setAttribute("aria-pressed", "false");
-        showMusicStatus("Sound couldn’t start · tap to try again");
-        console.error("Could not start invitation music:", error);
+        console.error("Could not play the wedding song:", error);
       }
     }
 
     function stopMusic() {
-      window.clearInterval(musicTimer);
-      musicTimer = undefined;
-      if (audioContext && audioContext.state !== "closed") audioContext.suspend();
+      backgroundMusic.pause();
       musicButton.setAttribute("aria-pressed", "false");
-      showMusicStatus("Music is off");
     }
 
     musicButton.addEventListener("click", () => {
-      if (musicTimer) stopMusic();
+      if (!backgroundMusic.paused) stopMusic();
       else startMusic();
     });
 
